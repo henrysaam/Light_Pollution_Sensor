@@ -1,5 +1,20 @@
-This is the code for a Light pollution sensor. The sensor is a TSL2591 Lux sensor, and the microcontroller is an ESP32
+This is a light pollution sensor using an ESP32 as an MCU (other MCUs can be used). it uses a TSL2591 Lux sensor through I2C to gather IR and Visible light it then converts lux to an SQM value measure in mag/arc^2, using this formula: 15 - 2.5log(lux). the SQM or sky quality meter is then scaled on the bortle scale (a scale for night sky darkness). the sensor is controlled through UART commands. The commands syntax goes as follows
 
-For sensing, the TSL2591 chip sends a low and high lux reading, which I will convert to Mag/arcsec 
-using this formula: mag/arcsec^2 = -2.5*log(lux)=12.6
-Then I will convert that to a Bortle scale, which is on this website:https://www.researchgate.net/figure/Levels-of-the-Bortles-dark-skies-scale-with-the-corresponding-sky-brightness-magnitude_fig1_337547281
+
+Sensing to enable the sesnor
+SENSE n
+n: number of iterations
+it will output an average of ir,visible,full,lux, and SQM
+
+GAIN (level)
+
+will set the GAIN of the sensor to different levels (LOW,MED,HIGH,MAX)
+
+INTTIME (time)
+
+Will set the Integration time of the sesnor (shutter speed) can only be these values(100,200,300,400,500,600)
+
+STATUS
+
+Simple device check it will print
+Device OK
